@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🙏 Dussehra Shubhkaamnayein 🙏</title>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(to bottom right, #f8d09c, #ffe0b3, #f8d09c);
+            color: #4a2a0d;
+            text-align: center;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .container {
+            max-width: 450px;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 35px 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            border: 5px solid #ffaa00;
+            position: relative;
+            z-index: 10;
+            transform: translateY(0);
+            transition: transform 0.5s ease-out;
+        }
+        
+        .container.animate-in {
+            animation: fadeInScale 1s ease-out forwards;
+        }
+
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        h2, h3 {
+            font-family: 'Merriweather', serif;
+            color: #b33939;
+            margin-bottom: 15px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        p {
+            font-size: 1.1em;
+            line-height: 1.6;
+        }
+
+        img {
+            max-width: 90%;
+            height: auto;
+            border-radius: 12px;
+            margin: 20px auto;
+            border: 2px solid #e0a800;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        input[type="text"] {
+            width: calc(100% - 24px);
+            padding: 12px;
+            margin: 15px 0;
+            border: 1px solid #d4a762;
+            border-radius: 8px;
+            font-size: 17px;
+            background-color: #fffaf0;
+            color: #333;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus {
+            border-color: #ffaa00;
+            outline: none;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.1), 0 0 5px rgba(255,170,0,0.5);
+        }
+        
+        /* General button styling */
+        button {
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: 600;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            margin-top: 10px;
+            width: 100%;
+            max-width: 350px; /* Slightly wider buttons */
+        }
+
+        /* WhatsApp Share button (Updated) */
+        .btn-whatsapp-share {
+            background-color: #25d366; /* WhatsApp Green */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px 25px; /* Bigger button */
+            font-size: 20px;
+        }
+        .btn-whatsapp-share:hover {
+            background-color: #1faa54;
+            transform: translateY(-2px);
+        }
+        .btn-whatsapp-share i {
+            font-size: 24px;
+        }
+        
+        /* Copy Link button */
+        .btn-copy {
+            background-color: #3498db;
+            max-width: 150px;
+            margin-top: 5px;
+        }
+        .btn-copy:hover {
+            background-color: #2980b9;
+        }
+        
+        #shareLink, #newShareLink {
+            margin-top: 20px;
+            word-break: break-all;
+            font-weight: 600;
+            color: #0066cc;
+            background-color: #e3f2fd;
+            padding: 12px;
+            border-radius: 8px;
+            display: none;
+            border: 1px dashed #90caf9;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.05);
+            font-size: 0.9em; /* Link text smaller than button */
+        }
+
+        /* Wishes View Specifics */
+        .wishes-view { display: none; }
+        .wishes-text {
+            font-family: 'Merriweather', serif;
+            color: #c0392b;
+            font-size: 3em;
+            margin-bottom: 10px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            animation: zoomIn 1.5s ease-out forwards;
+            opacity: 0;
+            margin-top: 30px;
+        }
+        .sender-text {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.8em;
+            color: #27ae60;
+            margin-top: 15px;
+            font-weight: 600;
+            animation: zoomIn 2s ease-out forwards;
+            opacity: 0;
+            animation-delay: 0.5s;
+        }
+        
+        @keyframes zoomIn {
+            0% { transform: scale(0.5); opacity: 0; }
+            80% { transform: scale(1.05); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        hr {
+            border: none;
+            border-top: 2px dashed #d4a762;
+            margin: 30px 0;
+            width: 80%;
+        }
+
+        /* Firework Effects */
+        .firework {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background: #f00;
+            border-radius: 50%;
+            opacity: 0;
+            animation: firework 2s forwards ease-out;
+            pointer-events: none;
+            z-index: 5;
+        }
+        @keyframes firework {
+            0% { transform: translate(0, 0) scale(1); opacity: 0; }
+            10% { opacity: 1; }
+            100% { transform: translate(var(--x), var(--y)) scale(0); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container animate-in">
+        
+        <div class="initial-view" id="initialView">
+            <h2>🎉 Dussehra Ki Mangal Shubhkaamnayein 🎉</h2>
+            <p>Apna Paavan Naam Enter Karein Aur Link Share Karen:</p>
+            
+            <img src="laxmi.gif" alt="Maa Lakshmi GIF" id="laxmiGifInitial">
+            
+            <input type="text" id="userName" placeholder="Yahan Apna Pavitra Naam Likhen" maxlength="50">
+            
+            <button onclick="handleInitialShare()" class="btn-whatsapp-share" id="initialShareButton">
+                <i class="fab fa-whatsapp"></i> Link Share Karen
+            </button>
+            
+            <p id="shareLink">🔗 Aapka Shareable Link Yahan Pradarshit Hoga.</p>
+            <button id="copyButton" class="btn-copy" style="display:none;" onclick="copyLink()">Link Copy Karen</button>
+
+            <hr>
+            <h3>Agar Aapko Kisi Ne Yeh Shubh Sandesh Bheja Hai:</h3>
+            <p>Aap bhi apna naam enter karke aage shubhkaamnayein bhej sakte hain!</p>
+            <img src="laxmi.gif" alt="Maa Lakshmi GIF" style="max-height: 80px; margin-top: 10px;">
+        </div>
+        
+        <div class="wishes-view" id="wishesView">
+            <img src="laxmi.gif" alt="Maa Lakshmi GIF" id="laxmiGifWishes">
+            
+            <p class="wishes-text">✨ Happy Dussehra! ✨</p>
+            
+            <p class="sender-text" id="senderNameDisplay"></p>
+            
+            <hr>
+            <h3>Aap Bhi Is Utsav Ko Aage Badhayein!</h3>
+            <p>Niche apna naam likh kar ek naya divya link generate karein:</p>
+            
+            <input type="text" id="shareNameInput" placeholder="Yahan Apna Pavitra Naam Likhen" maxlength="50">
+            
+            <button onclick="handleWishesShare()" class="btn-whatsapp-share" id="wishesShareButton">
+                <i class="fab fa-whatsapp"></i> Link Share Karen
+            </button>
+            
+            <p id="newShareLink"></p>
+            <button id="copyNewButton" class="btn-copy" style="display:none;" onclick="copyNewLink()">Link Copy Karen</button>
+
+        </div>
+
+    </div>
+
+    <script>
+        const initialView = document.getElementById('initialView');
+        const wishesView = document.getElementById('wishesView');
+        const senderNameDisplay = document.getElementById('senderNameDisplay');
+        const shareLinkDisplay = document.getElementById('shareLink');
+        const copyButton = document.getElementById('copyButton');
+        const newShareLinkDisplay = document.getElementById('newShareLink');
+        const copyNewButton = document.getElementById('copyNewButton');
+
+        function getParameterByName(name, url = window.location.href) {
+            name = name.replace(/[\[\]]/g, '\\$&');
+            const regex = new RegExp('[?&]' + name + '(=([^&#]*)|&|#|$)'),
+                results = regex.exec(url);
+            if (!results) return null;
+            if (!results[2]) return '';
+            return decodeURIComponent(results[2].replace(/\+/g, ' '));
+        }
+
+        function createFirework(x, y) {
+            const firework = document.createElement('div');
+            firework.className = 'firework';
+            document.body.appendChild(firework);
+
+            const colors = ['#FFD700', '#FF4500', '#FF69B4', '#ADFF2F', '#1E90FF'];
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            firework.style.background = randomColor;
+
+            const offsetX = (Math.random() - 0.5) * 400; /* Increased range for spread */
+            const offsetY = (Math.random() - 0.5) * 400;
+            
+            // Random start position within a visible area
+            firework.style.left = `${x}px`;
+            firework.style.top = `${y}px`;
+            firework.style.setProperty('--x', `${offsetX}px`);
+            firework.style.setProperty('--y', `${offsetY}px`);
+
+            firework.addEventListener('animationend', () => {
+                firework.remove();
+            });
+        }
+
+        function triggerFireworks(count = 30, delay = 50) { // Increased count to 30 and reduced delay
+            for (let i = 0; i < count; i++) {
+                setTimeout(() => {
+                    const x = Math.random() * window.innerWidth;
+                    const y = Math.random() * window.innerHeight;
+                    createFirework(x, y);
+                }, i * delay);
+            }
+        }
+        
+        // Function to create the shareable link and share data
+        function createShareLinkAndData(userName) {
+            const encodedName = encodeURIComponent(userName);
+            const baseUrl = window.location.origin + window.location.pathname;
+            const shareableLink = `${baseUrl}?name=${encodedName}`;
+            
+            const shareData = {
+                title: 'Dussehra Ki Shubhkaamnaein! ✨',
+                text: `${userName} ji ne aapko yeh shubh sandesh bheja hai! Jai Shri Ram! 🙏 Dussehra Mubarak ho!`,
+                url: shareableLink,
+            };
+            
+            return { shareableLink, shareData };
+        }
+
+        // Main Sharing Logic
+        async function directShare(userName) {
+            if (!userName) {
+                alert("Kripya pehle apna naam likhen.");
+                return;
+            }
+            
+            const { shareableLink, shareData } = createShareLinkAndData(userName);
+
+            // Display link and copy option as a fallback/alternative
+            if (document.activeElement.id === 'initialShareButton') {
+                shareLinkDisplay.textContent = shareableLink;
+                shareLinkDisplay.style.display = 'block';
+                copyButton.style.display = 'inline-block';
+            } else if (document.activeElement.id === 'wishesShareButton') {
+                newShareLinkDisplay.textContent = shareableLink;
+                newShareLinkDisplay.style.display = 'block';
+                copyNewButton.style.display = 'inline-block';
+            }
+
+            // Web Share API implementation
+            if (navigator.share) {
+                try {
+                    await navigator.share(shareData);
+                } catch (err) {
+                    if (err.name !== 'AbortError') {
+                        console.error('Share failed:', err.name);
+                        alert('Share karne mein problem aayi ya aapne cancel kar diya. Kripya Link Copy Karen button ka upyog karen.');
+                    }
+                }
+            } else {
+                // Fallback for unsupported browsers (mostly desktop)
+                alert(`Direct sharing support nahi hai. Link copy ho gaya hai:\n${shareableLink}`);
+                navigator.clipboard.writeText(shareableLink);
+            }
+        }
+        
+        // Handler for Initial View Share Button
+        function handleInitialShare() {
+            const userName = document.getElementById('userName').value.trim();
+            directShare(userName);
+        }
+
+        // Handler for Wishes View Share Button
+        function handleWishesShare() {
+            const userName = document.getElementById('shareNameInput').value.trim();
+            directShare(userName);
+        }
+        // --------------------------------------------------------
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const senderName = getParameterByName('name');
+
+            if (senderName) {
+                initialView.style.display = 'none';
+                wishesView.style.display = 'block';
+                // Updated wish message format
+                senderNameDisplay.textContent = `Aapko yeh shubh sandesh ${senderName} ji ki ore se bheja gaya hai! Jai Shri Ram! 🙏`;
+                
+                // 3x more fireworks
+                triggerFireworks(45, 100); // 3x the previous count (15*3=45)
+            } else {
+                initialView.style.display = 'block';
+                wishesView.style.display = 'none';
+            }
+            document.querySelector('.container').classList.add('animate-in');
+        });
+
+        // Link copy karne ka function (Initial View ke liye)
+        function copyLink() {
+            const linkText = shareLinkDisplay.textContent;
+            navigator.clipboard.writeText(linkText).then(() => {
+                alert("Link copy ho gaya! Ab aap ise share kar sakte hain.");
+            }).catch(err => {
+                console.error('Could not copy text: ', err);
+                alert("Copy karne mein problem aayi, kripya link ko manually copy karen.");
+            });
+        }
+        
+        // Link copy karne ka function (Wishes View ke liye)
+        function copyNewLink() {
+            const linkText = newShareLinkDisplay.textContent;
+            navigator.clipboard.writeText(linkText).then(() => {
+                alert("Link copy ho gaya! Ab aap ise share kar sakte hain.");
+            }).catch(err => {
+                console.error('Could not copy text: ', err);
+                alert("Copy karne mein problem aayi, kripya link ko manually copy karen.");
+            });
+        }
+        
+    </script>
+</body>
+</html>
